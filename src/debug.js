@@ -1,6 +1,6 @@
 const brokenLoop = (start, end) => {
   let result = '';
-  for (let i = start; i < end; i += 2) {
+  for (let i = start; i <= end; i++) {
     result += i;
   }
   return result;
@@ -9,8 +9,10 @@ const brokenLoop = (start, end) => {
 const brokenNested = () => {
   let result = '';
   for (let i = 0; i < 2; i++) {
-    for (let i = 0; i < 10; i++) {
-      result += `-${i}${i}`;
+    //cannot create a variable with the same name in a nested scope
+
+    for (let j = 0; j < 10; j++) {
+      result += `-${i}${j}`;
     }
   }
   return result.slice(1);
